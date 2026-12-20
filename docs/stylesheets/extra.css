@@ -335,9 +335,8 @@
 
 /* ---------------------------------------------------------------------------
    Guideline tab: one "Table of contents" on the left (no right-hand panel;
-   the pages hide it in their front matter). Each section sits in its own box;
-   the open section is marked and lists its subsection pages; the annexes
-   share one box that opens on click. Desktop only: on small screens Material's
+   the pages hide it in their front matter). The open section lists its
+   subsection pages; the annexes share one entry that opens on click. Desktop only: on small screens Material's
    drawer menu is used as is.
    --------------------------------------------------------------------------- */
 @media screen and (min-width: 76.25em) {
@@ -346,29 +345,17 @@
     text-transform: uppercase; color: var(--px-heading);
     margin-bottom: 0.3rem;
   }
-  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item {
-    border: 1px solid var(--px-card-border);
-    border-radius: var(--px-radius);
-    background: var(--px-card-bg);
-    margin: 0 0 0.35rem;
-    padding: 0.1rem 0.5rem;
-    transition: border-color 125ms, box-shadow 125ms;
-  }
-  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item:hover {
-    border-color: var(--px-purple);
-  }
-  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item--active {
-    border-color: var(--px-purple);
-    box-shadow: inset 3px 0 0 var(--px-orange);
-  }
   .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link,
   .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__container {
     font-weight: 600;
-    margin: 0.35em 0;
+    margin: 0;
+    min-height: 1.6rem;
+    display: flex; align-items: center;
   }
   .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
     margin: 0;
   }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item { padding: 0.1rem 0; }
   /* Subsections inside the open box: a quiet indented list. */
   .md-nav--primary .px-toc .md-nav[data-md-level="3"] > .md-nav__list {
     border-left: 2px solid var(--px-card-border);

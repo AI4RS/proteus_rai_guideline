@@ -39,7 +39,7 @@
     });
   }
   // Guideline tab: mark the "Table of contents" block of the menu so
-  // extra.css can draw each section as a box.
+  // extra.css can style it.
   function markToc() {
     document.querySelectorAll(".md-nav--primary .md-nav__item--section").forEach(function (item) {
       if (item.querySelector('a[href*="guideline/"], a[href*="executive-summary"]') &&
