@@ -2,6 +2,8 @@
 # Generated from the docx in source/ by scripts/build_from_docx.py.
 # Do not edit: change the Google Doc and re-export instead.
 generated: true
+hide:
+  - toc
 ---
 
 # Annex F: PROTEUS Roles and Partner Mapping

@@ -19,7 +19,7 @@ Version {{ extra.version }} ({{ extra.release_date }}), the web version of deliv
 ## The {{ g.principles | length }} principles
 
 {% for p in g.principles -%}
-- [**{{ p.title }}**]({{ rel(S.principles.path) }}#{{ p.title | slug }}): {{ p.line }}
+- [**{{ p.title }}**]({{ S.principles.url(page, p.title | slug) }}): {{ p.line }}
 {% else %}
 {{ soon(S.principles.link(page)) }}
 {% endfor %}
@@ -29,7 +29,7 @@ Version {{ extra.version }} ({{ extra.release_date }}), the web version of deliv
 ## Main foundation-model risks
 
 {% for p in g.risks -%}
-- [**{{ p.title }}**]({{ rel(S.risks.path) }}#{{ p.title | slug }}): {{ p.line }}
+- [**{{ p.title }}**]({{ S.risks.url(page, p.title | slug) }}): {{ p.line }}
 {% else %}
 {{ soon(S.risks.link(page)) }}
 {% endfor %}

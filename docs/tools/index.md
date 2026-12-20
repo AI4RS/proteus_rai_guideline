@@ -22,7 +22,7 @@ The tools are derived from the guideline and add no rules of their own. Each one
 
     [:octicons-arrow-right-24: Start here](start-here.md)
 
-    Source: [Section 1 · Introduction](../guideline/02-introduction.md#roles-and-responsibilities) · [Section 9 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md)
+    Source: [Section 1 · Introduction](../guideline/02-introduction/roles-and-responsibilities.md) · [Section 9 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md)
 {: .px-source }
 
 -   :material-earth:{ .lg } **Use cases** <span class="px-soon__tag">Coming soon</span>
@@ -55,7 +55,7 @@ The tools are derived from the guideline and add no rules of their own. Each one
 
     [:octicons-arrow-right-24: Check your tier](risk-check.md)
 
-    Source: [Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)
+    Source: [Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)
 {: .px-source }
 
 -   :material-file-document-edit-outline:{ .lg } **Compliance card** <span class="px-soon__tag">Coming soon</span>

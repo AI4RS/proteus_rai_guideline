@@ -6,6 +6,9 @@ What the conversion does (content is converted, never rewritten):
   * pandoc parses the export (tracked changes accepted, comments dropped);
   * the document is split at every Heading 1 (or --level); text before the
     first heading goes to docs/guideline/index.md;
+  * a section with Heading 2 subsections becomes a folder: index.md holds the
+    text before the first subsection plus links to the subsections, and each
+    subsection gets its own page (NN-section/subsection.md);
   * headings, tables, footnotes (kept per section) and figures with captions
     are preserved; images are extracted to docs/assets/guideline-media/
     and large ones re-encoded as WebP;
@@ -17,13 +20,15 @@ What the conversion does (content is converted, never rewritten):
   * the "Guideline" nav block in mkdocs.yml, the overview page and the section
     list of the "Feedback on a section" issue template are regenerated.
 
-Previously generated section pages (docs/guideline/NN-*.md) are replaced.
+Previously generated section pages (docs/guideline/NN-*.md and NN-*/) are
+replaced.
 Requires pandoc >= 3.1: from `pip install pypandoc_binary` (in
 requirements.txt) or a system install on PATH.
 """
 import argparse
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -111,6 +116,13 @@ def slugify(text: str, maxlen: int = 50) -> str:
     if len(text) > maxlen:                            # cut at a word boundary
         text = text[:maxlen + 1].rsplit("-", 1)[0]
     return text.strip("-") or "section"
+
+
+def toc_slug(value: str) -> str:
+    """Heading anchor as Python-Markdown's toc extension makes it."""
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
+    value = re.sub(r"[^\w\s-]", "", value).strip().lower()
+    return re.sub(r"[-\s]+", "-", value)
 
 
 # --------------------------------------------------------------------------- #
@@ -321,6 +333,110 @@ def resolve_internal_links(preamble, sections, filenames):
         walk(bl, strip_ids)
 
 
+SUB_LEVEL = 2     # headings at this level inside a section get their own page
+
+
+def split_subpages(blocks):
+    """(intro_blocks, [(title, blocks), ...]) of one section, split at its
+    SUB_LEVEL headings. No subsections: (blocks, [])."""
+    intro, subs = [], []
+    for b in blocks:
+        if b.get("t") == "Header" and b["c"][0] == SUB_LEVEL:
+            subs.append((stringify(b["c"][2]).strip(), [b]))
+        elif subs:
+            subs[-1][1].append(b)
+        else:
+            intro.append(b)
+    return intro, subs
+
+
+def plan_pages(sections, stems):
+    """Page layout of every section: a list of dicts with the page file
+    (relative to docs/guideline/), its title, whether it is a subsection page,
+    and the titles of its headings (the page's own heading first)."""
+    pages = []
+    for (title, bl), stem in zip(sections, stems):
+        intro, subs = split_subpages(bl)
+        if not subs:
+            pages.append([{"file": f"{stem}.md", "title": title, "sub": False,
+                           "headings": [stringify(b["c"][2]).strip() for b in bl
+                                        if b.get("t") == "Header"]}])
+            continue
+        sec = [{"file": f"{stem}/index.md", "title": title, "sub": False,
+                "headings": [stringify(b["c"][2]).strip() for b in intro
+                             if b.get("t") == "Header"]}]
+        seen = {"index"}
+        for st, sbl in subs:
+            name = slugify(st)
+            while name in seen:
+                name += "-x"
+            seen.add(name)
+            sec.append({"file": f"{stem}/{name}.md", "title": st, "sub": True,
+                        "headings": [stringify(b["c"][2]).strip() for b in sbl
+                                     if b.get("t") == "Header"]})
+        pages.append(sec)
+    return pages
+
+
+def page_blocks(blocks):
+    """The block lists of a section's pages, in plan_pages() order."""
+    intro, subs = split_subpages(blocks)
+    return [intro] + [sbl for _t, sbl in subs]
+
+
+def anchor_pages(sections, pages):
+    """Heading id -> (page file, keep the fragment?). A link to a heading that
+    now starts its own page goes to the page without a fragment."""
+    out = {}
+    for (_t, bl), sec_pages in zip(sections, pages):
+        for pg, pbl in zip(sec_pages, page_blocks(bl)):
+            for n, b in enumerate(pbl):
+                if b.get("t") == "Header" and b["c"][1][0]:
+                    out[b["c"][1][0]] = (pg["file"], n > 0)
+    return out
+
+
+URL_SCHEME_RE = re.compile(r"^([a-z][a-z0-9+.-]*:|/)", re.I)
+
+
+def guide_target(url, own_file, anchors):
+    """A link made by resolve_internal_links ("page.md#id", "#id"), read from
+    the section page `own_file`, as (page file, fragment) in the final layout.
+    Returns None for links that are not internal to the guideline."""
+    if not url or URL_SCHEME_RE.match(url):
+        return None
+    path, _, frag = url.partition("#")
+    if path and not path.endswith(".md"):
+        return None
+    if frag in anchors:
+        f, keep = anchors[frag]
+        return f, (frag if keep else "")
+    return path or own_file, frag
+
+
+def retarget_page_links(blocks, here, own_file, anchors):
+    """Point internal links of a page written at docs/guideline/<here>."""
+    def fn(el):
+        if el.get("t") != "Link":
+            return
+        t = guide_target(el["c"][2][0], own_file, anchors)
+        if t is None:
+            return
+        f, frag = t
+        if f == here:
+            el["c"][2][0] = f"#{frag}" if frag else posixpath.basename(f)
+        else:
+            rel_f = posixpath.relpath(f, posixpath.dirname(here) or ".")
+            el["c"][2][0] = rel_f + (f"#{frag}" if frag else "")
+    walk(blocks, fn)
+
+
+def shift_up(blocks, by: int = 1) -> None:
+    for b in blocks:
+        if b.get("t") == "Header":
+            b["c"][0] = max(1, b["c"][0] - by)
+
+
 def to_markdown(blocks, meta_api) -> str:
     doc = {"pandoc-api-version": meta_api, "meta": {}, "blocks": blocks}
     md = pandoc(["-f", "json", "-t", WRITER, "--wrap=none"], stdin=json.dumps(doc))
@@ -367,9 +483,28 @@ def nav_labels(titles):
     return labels
 
 
-def update_nav(filenames, titles):
-    body = "".join(f"      - {json.dumps(label, ensure_ascii=False)}: guideline/{f}\n"
-                   for label, f in zip(nav_labels(titles), filenames))
+def nav_entry(title, sec_pages, indent):
+    pad = " " * indent
+    q = lambda s: json.dumps(s, ensure_ascii=False)
+    if len(sec_pages) == 1:
+        return f"{pad}- {q(title)}: guideline/{sec_pages[0]['file']}\n"
+    out = f"{pad}- {q(title)}:\n{pad}    - guideline/{sec_pages[0]['file']}\n"
+    for pg in sec_pages[1:]:
+        out += f"{pad}    - {q(pg['title'])}: guideline/{pg['file']}\n"
+    return out
+
+
+def update_nav(pages, titles):
+    """The "Table of contents" of the Guideline tab: section titles without
+    numbers, subsections nested under their section, annexes in one group."""
+    body, annexes = "", ""
+    for t, sec_pages in zip(titles, pages):
+        if ANNEX_RE.match(t):
+            annexes += nav_entry(t, sec_pages, 14)
+        else:
+            body += nav_entry(t, sec_pages, 10)
+    if annexes:
+        body += "          - Annexes:\n" + annexes
     MKDOCS_YML.write_text(replace_between(MKDOCS_YML.read_text(encoding="utf-8"),
                                           "BEGIN guideline-nav", "END guideline-nav", body),
                           encoding="utf-8")
@@ -387,7 +522,7 @@ def update_issue_template(titles):
 
 def write_overview(preamble_md: str, titles, filenames, doc_title: str):
     lines = [
-        GENERATED_FRONT_MATTER.rstrip("\n"),
+        GUIDE_FRONT_MATTER.rstrip("\n"),
         "",
         f"# {doc_title or 'About this guideline'}",
         "",
@@ -427,6 +562,9 @@ GENERATED_FRONT_MATTER = (
     "# Do not edit: change the Google Doc and re-export instead.\n"
     "generated: true\n"
     "---\n\n")
+# Guideline pages: the Table of contents on the left is the only navigation.
+GUIDE_FRONT_MATTER = GENERATED_FRONT_MATTER.replace(
+    "generated: true\n", "generated: true\nhide:\n  - toc\n")
 
 
 def pick_source(src=None) -> Path:
@@ -450,9 +588,12 @@ class Parsed:
     """The export split into sections, with links resolved and media extracted.
     Block lists still carry repo-relative image paths and guideline-relative
     links; write_guideline() makes the image paths page-relative."""
-    def __init__(self, src, api, doc_title, preamble, sections, filenames):
+    def __init__(self, src, api, doc_title, preamble, sections, pages, anchors):
         self.src, self.api, self.doc_title = src, api, doc_title
-        self.preamble, self.sections, self.filenames = preamble, sections, filenames
+        self.preamble, self.sections = preamble, sections
+        self.pages, self.anchors = pages, anchors
+        # Each section's main page (its index.md when it has subsections).
+        self.filenames = [p[0]["file"] for p in pages]
         self.titles = [t for t, _ in sections]
         self.labels = nav_labels(self.titles)
 
@@ -481,32 +622,60 @@ def parse(src: Path, level: int = 1, keep_quotes: bool = False) -> Parsed:
         sys.exit(f"No level-{level} headings found. Use Heading {level} "
                  "for top-level sections in the Google Doc, or pass --level.")
 
-    filenames, seen = [], set()
+    stems, seen = [], set()
     for i, (t, _bl) in enumerate(sections, 1):
-        name = f"{i:02d}-{slugify(t)}.md"
+        name = f"{i:02d}-{slugify(t)}"
         while name in seen:
-            name = name[:-3] + "-x.md"
+            name += "-x"
         seen.add(name)
-        filenames.append(name)
+        stems.append(name)
+    pages = plan_pages(sections, stems)
 
-    resolve_internal_links(preamble, sections, filenames)
-    return Parsed(src, api, doc_title, preamble, sections, filenames)
+    resolve_internal_links(preamble, sections, [p[0]["file"] for p in pages])
+    return Parsed(src, api, doc_title, preamble, sections, pages,
+                  anchor_pages(sections, pages))
+
+
+def subpage_links(sec_pages) -> str:
+    """Link cards from a section's index page to its subsection pages. The old
+    in-page anchor goes along so extra.js can forward links like
+    "section/#transparency" to the subsection page."""
+    items = "\n".join(
+        f'- [{pg["title"]}]({posixpath.basename(pg["file"])})'
+        f'{{ data-px-anchor="{toc_slug(pg["title"])}" }}'
+        for pg in sec_pages[1:])
+    return ("<!-- BEGIN subpage-links (generated: not in the docx) -->\n\n"
+            '<nav class="px-subpages" aria-label="Subsections" markdown>\n\n'
+            '<p class="px-subpages__title">In this section</p>\n\n'
+            f"{items}\n\n</nav>\n\n<!-- END subpage-links -->\n")
 
 
 def write_guideline(doc: Parsed) -> None:
     """Write docs/guideline/*.md, the nav block and the issue-template list."""
-    for old in GUIDE.glob("[0-9][0-9]-*.md"):
-        old.unlink()
+    for old in GUIDE.glob("[0-9][0-9]-*"):
+        shutil.rmtree(old) if old.is_dir() else old.unlink()
     GUIDE.mkdir(parents=True, exist_ok=True)
+    retarget_page_links(doc.preamble, "index.md", "index.md", doc.anchors)
     fix_images(doc.preamble, GUIDE)
-    for (title, bl), fname in zip(doc.sections, doc.filenames):
-        fix_images(bl, GUIDE)
-        (GUIDE / fname).write_text(GENERATED_FRONT_MATTER + to_markdown(bl, doc.api),
-                                   encoding="utf-8")
-        print(f"  docs/guideline/{fname}  ({title})")
+    for (title, bl), sec_pages in zip(doc.sections, doc.pages):
+        own = sec_pages[0]["file"]
+        for pg, pbl in zip(sec_pages, page_blocks(bl)):
+            pbl = json.loads(json.dumps(pbl))            # deep copy
+            path = GUIDE / pg["file"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            retarget_page_links(pbl, pg["file"], own, doc.anchors)
+            fix_images(pbl, path.parent)
+            if pg["sub"]:
+                shift_up(pbl)
+            md = to_markdown(pbl, doc.api)
+            if not pg["sub"] and len(sec_pages) > 1:
+                md += "\n" + subpage_links(sec_pages)
+            path.write_text(GUIDE_FRONT_MATTER + md, encoding="utf-8")
+        extra = f", {len(sec_pages) - 1} subsection pages" if len(sec_pages) > 1 else ""
+        print(f"  docs/guideline/{own}  ({title}{extra})")
     write_overview(to_markdown(doc.preamble, doc.api) if doc.preamble else "",
                    doc.titles, doc.filenames, doc.doc_title)
-    update_nav(doc.filenames, doc.titles)
+    update_nav(doc.pages, doc.titles)
     update_issue_template(doc.titles)
 
 

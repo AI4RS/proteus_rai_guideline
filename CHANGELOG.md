@@ -34,6 +34,12 @@ additions and editorial fixes.
 - Section numbers follow the Doc: the Executive Summary is unnumbered and the
   Introduction is Section 1, so cross-references such as "(3.3)" and
   "Section 7" in the text point to the right section. Page URLs are unchanged.
+- Guideline tab layout: one "Table of contents" menu on the left, without
+  section numbers, with each section in its own box and the annexes grouped
+  under "Annexes"; the right-hand panel is gone. A section with subsections
+  opens on its introduction with links to the subsections, and each
+  subsection has its own page. Old links to a subsection heading
+  (`section/#heading`) forward to the new page.
 - The risk self-check shows the tier example when the guideline gives no tier
   description.
 

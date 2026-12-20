@@ -152,33 +152,84 @@ nav:
   - At a glance: at-a-glance.md
   - Guideline:
       - guideline/index.md
-      # BEGIN guideline-nav (managed by scripts/build_from_docx.py)
-      - "Executive Summary": guideline/01-executive-summary.md
-      - "1. Introduction": guideline/02-introduction.md
-      - "2. Regulatory Landscape": guideline/03-regulatory-landscape.md
-      - "3. Responsible AI Principles": guideline/04-responsible-ai-principles.md
-      - "4. Foundation Model Risks": guideline/05-foundation-model-risks.md
-      - "5. Responsible AI Strategies": guideline/06-responsible-ai-strategies.md
-      - "6. Data and Intellectual Property": guideline/07-data-and-intellectual-property.md
-      - "7. Requirements by Lifecycle Stage": guideline/08-requirements-by-lifecycle-stage.md
-      - "8. Responsible AI Metadata Schema": guideline/09-responsible-ai-metadata-schema.md
-      - "9. Compliance Assessment Process": guideline/10-compliance-assessment-process.md
-      - "10. Automated Validation": guideline/11-automated-validation.md
-      - "11. Governance and Monitoring": guideline/12-governance-and-monitoring.md
-      - "Annex A: Requirements Checklist": guideline/13-annex-a-requirements-checklist.md
-      - "Annex B: Compliance Card and JSON Schema": guideline/14-annex-b-compliance-card-and-json-schema.md
-      - "Annex C: Standards Crosswalk": guideline/15-annex-c-standards-crosswalk.md
-      - "Annex D: Glossary": guideline/16-annex-d-glossary.md
-      - "Annex E: Worked Example": guideline/17-annex-e-worked-example.md
-      - "Annex F: PROTEUS Roles and Partner Mapping": guideline/18-annex-f-proteus-roles-and-partner-mapping.md
-      - "Annex G: Use-Case Examples (UC1 to UC7)": guideline/19-annex-g-use-case-examples-uc1-to-uc7.md
-      - "Annex H: PROTEUS Risk-Tier Examples": guideline/20-annex-h-proteus-risk-tier-examples.md
-      - "Annex I: PROTEUS Project Context and Commitments": guideline/21-annex-i-proteus-project-context-and-commitments.md
-      - "Annex J: Automated Validation in PROTEUS": guideline/22-annex-j-automated-validation-in-proteus.md
-      - "Annex K: Relationship to the PROTEUS Data Management Plan": guideline/23-annex-k-relationship-to-the-proteus-data.md
-      - "Annex L: PROTEUS Roadmap to D2.2": guideline/24-annex-l-proteus-roadmap-to-d2-2.md
-      - "Annex M: PROTEUS Responsible AI Pre-Survey Results": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results.md
-      # END guideline-nav
+      - Table of contents:
+          # BEGIN guideline-nav (managed by scripts/build_from_docx.py)
+          - "Executive Summary": guideline/01-executive-summary.md
+          - "Introduction":
+              - guideline/02-introduction/index.md
+              - "Purpose and Scope": guideline/02-introduction/purpose-and-scope.md
+              - "How to Use This Guideline": guideline/02-introduction/how-to-use-this-guideline.md
+              - "Roles and Responsibilities": guideline/02-introduction/roles-and-responsibilities.md
+          - "Regulatory Landscape":
+              - guideline/03-regulatory-landscape/index.md
+              - "EU AI Act": guideline/03-regulatory-landscape/eu-ai-act.md
+              - "ISO/IEC JTC 1/SC 42": guideline/03-regulatory-landscape/iso-iec-jtc-1-sc-42.md
+              - "IEEE P7000": guideline/03-regulatory-landscape/ieee-p7000.md
+              - "ITU-T": guideline/03-regulatory-landscape/itu-t.md
+              - "GDPR": guideline/03-regulatory-landscape/gdpr.md
+          - "Responsible AI Principles":
+              - guideline/04-responsible-ai-principles/index.md
+              - "Transparency": guideline/04-responsible-ai-principles/transparency.md
+              - "Fairness": guideline/04-responsible-ai-principles/fairness.md
+              - "Privacy": guideline/04-responsible-ai-principles/privacy.md
+              - "Robustness and Security": guideline/04-responsible-ai-principles/robustness-and-security.md
+              - "Uncertainty and Reliability": guideline/04-responsible-ai-principles/uncertainty-and-reliability.md
+              - "Energy Efficiency": guideline/04-responsible-ai-principles/energy-efficiency.md
+              - "Human Oversight and Agency": guideline/04-responsible-ai-principles/human-oversight-and-agency.md
+              - "Social Impact": guideline/04-responsible-ai-principles/social-impact.md
+          - "Foundation Model Risks":
+              - guideline/05-foundation-model-risks/index.md
+              - "Hallucination": guideline/05-foundation-model-risks/hallucination.md
+              - "Overfitting": guideline/05-foundation-model-risks/overfitting.md
+              - "Model Opacity": guideline/05-foundation-model-risks/model-opacity.md
+              - "Adversarial Attacks": guideline/05-foundation-model-risks/adversarial-attacks.md
+              - "Geoprivacy": guideline/05-foundation-model-risks/geoprivacy.md
+              - "Dual-Use": guideline/05-foundation-model-risks/dual-use.md
+          - "Responsible AI Strategies":
+              - guideline/06-responsible-ai-strategies/index.md
+              - "Uncertainty Quantification": guideline/06-responsible-ai-strategies/uncertainty-quantification.md
+              - "Explainability": guideline/06-responsible-ai-strategies/explainability.md
+              - "Out-of-Distribution and Domain-Shift Detection": guideline/06-responsible-ai-strategies/out-of-distribution-and-domain-shift-detection.md
+              - "Fairness and Bias Mitigation": guideline/06-responsible-ai-strategies/fairness-and-bias-mitigation.md
+              - "Privacy-Preserving Methods and Geoprivacy": guideline/06-responsible-ai-strategies/privacy-preserving-methods-and-geoprivacy.md
+              - "Adversarial Robustness and Security": guideline/06-responsible-ai-strategies/adversarial-robustness-and-security.md
+              - "Hallucination and Factual Reliability": guideline/06-responsible-ai-strategies/hallucination-and-factual-reliability.md
+              - "Energy-Efficient and Green AI Methods": guideline/06-responsible-ai-strategies/energy-efficient-and-green-ai-methods.md
+              - "Human Oversight and Dual-Use Safeguards": guideline/06-responsible-ai-strategies/human-oversight-and-dual-use-safeguards.md
+          - "Data and Intellectual Property": guideline/07-data-and-intellectual-property.md
+          - "Requirements by Lifecycle Stage":
+              - guideline/08-requirements-by-lifecycle-stage/index.md
+              - "Data Collection and Curation": guideline/08-requirements-by-lifecycle-stage/data-collection-and-curation.md
+              - "Model Design and Training": guideline/08-requirements-by-lifecycle-stage/model-design-and-training.md
+              - "Evaluation and Validation": guideline/08-requirements-by-lifecycle-stage/evaluation-and-validation.md
+              - "Release and Documentation": guideline/08-requirements-by-lifecycle-stage/release-and-documentation.md
+              - "Deployment and Monitoring": guideline/08-requirements-by-lifecycle-stage/deployment-and-monitoring.md
+          - "Responsible AI Metadata Schema": guideline/09-responsible-ai-metadata-schema.md
+          - "Compliance Assessment Process": guideline/10-compliance-assessment-process.md
+          - "Automated Validation": guideline/11-automated-validation.md
+          - "Governance and Monitoring": guideline/12-governance-and-monitoring.md
+          - Annexes:
+              - "Annex A: Requirements Checklist": guideline/13-annex-a-requirements-checklist.md
+              - "Annex B: Compliance Card and JSON Schema": guideline/14-annex-b-compliance-card-and-json-schema.md
+              - "Annex C: Standards Crosswalk": guideline/15-annex-c-standards-crosswalk.md
+              - "Annex D: Glossary": guideline/16-annex-d-glossary.md
+              - "Annex E: Worked Example": guideline/17-annex-e-worked-example.md
+              - "Annex F: PROTEUS Roles and Partner Mapping": guideline/18-annex-f-proteus-roles-and-partner-mapping.md
+              - "Annex G: Use-Case Examples (UC1 to UC7)": guideline/19-annex-g-use-case-examples-uc1-to-uc7.md
+              - "Annex H: PROTEUS Risk-Tier Examples": guideline/20-annex-h-proteus-risk-tier-examples.md
+              - "Annex I: PROTEUS Project Context and Commitments": guideline/21-annex-i-proteus-project-context-and-commitments.md
+              - "Annex J: Automated Validation in PROTEUS": guideline/22-annex-j-automated-validation-in-proteus.md
+              - "Annex K: Relationship to the PROTEUS Data Management Plan": guideline/23-annex-k-relationship-to-the-proteus-data.md
+              - "Annex L: PROTEUS Roadmap to D2.2": guideline/24-annex-l-proteus-roadmap-to-d2-2.md
+              - "Annex M: PROTEUS Responsible AI Pre-Survey Results":
+                  - guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/index.md
+                  - "Method": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/method.md
+                  - "Overall results": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/overall-results.md
+                  - "Results by principle": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/results-by-principle.md
+                  - "Findings across principles": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/findings-across-principles.md
+                  - "How the results shaped this guideline": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/how-the-results-shaped-this-guideline.md
+                  - "Limitations": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results/limitations.md
+          # END guideline-nav
   - Quick tools:
       - tools/index.md
       - Start here: tools/start-here.md

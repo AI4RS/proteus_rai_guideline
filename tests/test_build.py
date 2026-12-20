@@ -59,7 +59,8 @@ class SampleBuild(unittest.TestCase):
         self.assertIn("OK:", res.stdout)
 
     def test_check_fails_after_hand_edit(self):
-        page = next((self.docs / "guideline").glob("03-*.md"))
+        page = next(p for p in sorted((self.docs / "guideline").rglob("*.md"))
+                    if "can be inspected" in p.read_text(encoding="utf-8"))
         original = page.read_text(encoding="utf-8")
         try:
             page.write_text(original.replace("can be inspected", "can be inspected easily"),
@@ -69,6 +70,19 @@ class SampleBuild(unittest.TestCase):
             self.assertIn("words in the docx", res.stdout)
         finally:
             page.write_text(original, encoding="utf-8")
+
+    def test_subsections_get_their_own_pages(self):
+        guide = self.docs / "guideline"
+        folder = next(guide.glob("*-responsible-ai-principles"))
+        self.assertTrue((folder / "transparency.md").exists())
+        index = (folder / "index.md").read_text(encoding="utf-8")
+        self.assertIn("(transparency.md)", index)
+        self.assertNotIn("## Transparency", index)
+        self.assertIn("  - toc", index)                 # no right-hand panel
+        nav = (self.tmp / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("- Table of contents:", nav)
+        self.assertIn("- Annexes:", nav)
+        self.assertNotRegex(nav, r'- "\d+\. ')          # no numbers in the menu
 
     # Checklist ---------------------------------------------------------------
     def test_requirements_parsed_from_annex_a(self):

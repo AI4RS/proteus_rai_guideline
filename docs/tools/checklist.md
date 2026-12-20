@@ -15,4 +15,4 @@ Source: [Annex A · Requirements Checklist](../guideline/13-annex-a-requirements
 <span class="px-soon__tag">Coming soon</span> The requirement list (ID, requirement, lifecycle stage, responsible role, binding level, evidence). This will be filled from [Annex A · Requirements Checklist](../guideline/13-annex-a-requirements-checklist.md).
 </div>
 
-Until then, the requirements are described per lifecycle stage in [Section 7 · Requirements by Lifecycle Stage](../guideline/08-requirements-by-lifecycle-stage.md).
+Until then, the requirements are described per lifecycle stage in [Section 7 · Requirements by Lifecycle Stage](../guideline/08-requirements-by-lifecycle-stage/index.md).

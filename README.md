@@ -78,7 +78,7 @@ What is generated (do not edit by hand, the next build overwrites it):
 
 | Output | From |
 |---|---|
-| `docs/guideline/*.md` | the whole docx, verbatim, one page per Heading 1 |
+| `docs/guideline/*.md` | the whole docx, verbatim, one page per Heading 1; a section with Heading 2 subsections is a folder with an intro page (`index.md`) and one page per subsection |
 | `docs/at-a-glance.md` | sentences and lists quoted from sections 1–4 |
 | `docs/tools/**.md`, `docs/data/*.json` | the annexes (checklist, use cases, risk tiers, compliance card, worked example) |
 | `docs/downloads/proteus-rai-guideline.docx` | the docx itself (build time only, not committed) |

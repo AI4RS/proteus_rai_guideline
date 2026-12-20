@@ -4,8 +4,10 @@
     python scripts/check_guideline.py                 # the export in source/
     python scripts/check_guideline.py path/to/x.docx
 
-For every top-level section of the docx, in order, the matching page in
-docs/guideline/ (from the "Guideline" nav block in mkdocs.yml) must have
+For every top-level section of the docx, in order, the matching pages in
+docs/guideline/ (from the "Guideline" nav block in mkdocs.yml; a section with
+subsections is its index.md plus one page per subsection, read together with
+the subsection headings one level down) must have
   * the same title,
   * the same list of headings, and
   * the same number of words.
@@ -72,14 +74,30 @@ def from_docx(src: Path):
     return api, summarise(preamble, api), [(t, summarise(bl, api)) for t, bl in sections]
 
 
-def read_md(path: Path, api, between=None):
+def read_md(path: Path, api, between=None, shift=0):
     md = path.read_text(encoding="utf-8")
     md = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)        # front matter
+    # Links to the subsection pages are added by the converter.
+    md = re.sub(r"<!-- BEGIN subpage-links.*?<!-- END subpage-links -->", "", md, flags=re.S)
     if between:
         m = re.search(rf"<!-- {between[0]} -->(.*?)<!-- {between[1]} -->", md, re.S)
         md = m.group(1) if m else ""
     ast = json.loads(cs.pandoc(["-f", MD_READER, "-t", "json"], stdin=md))
-    return summarise(ast["blocks"], api, raw_html=True)
+    s = summarise(ast["blocks"], api, raw_html=True)
+    s["headings"] = [(lvl + shift, t) for lvl, t in s["headings"]]
+    return s
+
+
+def read_section(files, api):
+    """One section from its pages: subsection pages (any page in the section's
+    folder other than index.md) have their headings moved one level down."""
+    total = {"headings": [], "words": 0}
+    for f in files:
+        sub = "/" in f and not f.endswith("/index.md")
+        p = read_md(cs.GUIDE / f, api, shift=1 if sub else 0)
+        total["headings"] += p["headings"]
+        total["words"] += p["words"]
+    return total
 
 
 def nav_files():
@@ -87,7 +105,10 @@ def nav_files():
     m = re.search(r"#\s*BEGIN guideline-nav.*?$(.*?)#\s*END guideline-nav", yml, re.S | re.M)
     if not m:
         sys.exit("guideline-nav block not found in mkdocs.yml")
-    return re.findall(r"guideline/([^\s\"']+\.md)", m.group(1))
+    groups = {}                       # "NN" -> the section's pages, in nav order
+    for f in re.findall(r"guideline/([^\s\"']+\.md)", m.group(1)):
+        groups.setdefault(f.split("-", 1)[0], []).append(f)
+    return list(groups.values())
 
 
 def main() -> int:
@@ -108,11 +129,12 @@ def main() -> int:
     for i, (title, d) in enumerate(sections):
         if i >= len(files):
             break
-        path = cs.GUIDE / files[i]
-        if not path.exists():
-            problems.append(f"{files[i]}: missing")
+        missing = [f for f in files[i] if not (cs.GUIDE / f).exists()]
+        if missing:
+            problems.append(f"{', '.join(missing)}: missing")
             continue
-        p = read_md(path, api)
+        p = read_section(files[i], api)
+        name = files[i][0]
         flag = "" if (p["words"] == d["words"] and p["headings"] == d["headings"]) else "  <-- differs"
         print(f"{title[:52]:52} {d['words']:6} {p['words']:6}{flag}")
         if p["headings"] != d["headings"]:
@@ -121,9 +143,9 @@ def main() -> int:
             missing = [h for h in dh if h not in ph]
             extra = [h for h in ph if h not in dh]
             detail = (f"missing {missing}" if missing else "") + (f" extra {extra}" if extra else "")
-            problems.append(f"{files[i]}: headings differ from the docx {detail or '(order)'}")
+            problems.append(f"{name}: headings differ from the docx {detail or '(order)'}")
         if p["words"] != d["words"]:
-            problems.append(f"{files[i]}: {d['words']} words in the docx, {p['words']} on the page")
+            problems.append(f"{name}: {d['words']} words in the docx, {p['words']} on the page")
 
     if problems:
         print("\nThe Guideline tab does not match the docx:")

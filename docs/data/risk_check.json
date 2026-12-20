@@ -10,7 +10,7 @@
       "id": "safety",
       "text": "Could an error substantially affect safety or critical infrastructure?",
       "if_yes": "high",
-      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md)"
+      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md)"
     },
     {
       "hint": "",
@@ -20,7 +20,7 @@
       "id": "consequential",
       "text": "Could an error substantially affect sensitive information or consequential decisions?",
       "if_yes": "high",
-      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md)"
+      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md)"
     },
     {
       "hint": "",
@@ -40,7 +40,7 @@
       "id": "analysis",
       "text": "Could an error affect analytical reliability, interpretation or planning?",
       "if_yes": "medium",
-      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md)"
+      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md)"
     },
     {
       "hint": "Low-tier errors are \"readily detectable and correctable\".",
@@ -51,7 +51,7 @@
       "id": "detectable",
       "text": "Would an error be hard to detect or to correct?",
       "if_yes": "medium",
-      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)"
+      "source_md": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)"
     },
     {
       "hint": "The degree of autonomy is one of the reasons for a tier.",
@@ -88,6 +88,6 @@
       ]
     }
   },
-  "tier_source": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md)",
+  "tier_source": "[Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks/index.md)",
   "examples_source": "[Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)"
 }

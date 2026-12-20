@@ -38,6 +38,33 @@
       wrap.setAttribute("aria-label", "Table (scrolls sideways)");
     });
   }
+  // Guideline tab: mark the "Table of contents" block of the menu so
+  // extra.css can draw each section as a box.
+  function markToc() {
+    document.querySelectorAll(".md-nav--primary .md-nav__item--section").forEach(function (item) {
+      if (item.querySelector('a[href*="guideline/"], a[href*="executive-summary"]') &&
+          /table of contents/i.test((item.querySelector(":scope > .md-nav__link") || {}).textContent || "")) {
+        item.classList.add("px-toc");
+      }
+    });
+  }
+
+  // Subsections have their own pages: forward an old in-page link such as
+  // ".../responsible-ai-principles/#privacy" to the subsection's page.
+  function forwardOldAnchor() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id || document.getElementById(id)) return;
+    var links = document.querySelectorAll(".px-subpages a[data-px-anchor]");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-px-anchor") === id) {
+        window.location.replace(links[i].href);
+        return;
+      }
+    }
+  }
+  forwardOldAnchor();
+  markToc();
+
   if (window.document$) window.document$.subscribe(focusableTables);
   else document.addEventListener("DOMContentLoaded", focusableTables);
 })();

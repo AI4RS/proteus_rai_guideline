@@ -223,16 +223,16 @@ def shift_headers(blocks, top):
     cs.walk(blocks, fn)
 
 
-def rebase_links(blocks, guide_prefix, own_file):
-    """Links in copied blocks are relative to docs/guideline/; re-point them."""
+def rebase_links(blocks, guide_prefix, own_file, anchors):
+    """Links in copied blocks are relative to docs/guideline/ (as read from the
+    section's main page); re-point them at the final page from elsewhere."""
     def fn(el):
         if el.get("t") != "Link":
             return
-        url = el["c"][2][0]
-        if url.startswith("#"):
-            el["c"][2][0] = guide_prefix + own_file + url
-        elif url and not re.match(r"^([a-z][a-z0-9+.-]*:|/)", url, re.I):
-            el["c"][2][0] = guide_prefix + url
+        t = cs.guide_target(el["c"][2][0], own_file, anchors)
+        if t is not None:
+            f, frag = t
+            el["c"][2][0] = guide_prefix + f + (f"#{frag}" if frag else "")
     cs.walk(blocks, fn)
 
 
@@ -272,12 +272,7 @@ def page_rel(page: str, target: str) -> str:
     return posixpath.relpath(target, posixpath.dirname(page) or ".")
 
 
-def md_slug(value: str) -> str:
-    """Heading anchor as Python-Markdown's toc extension makes it."""
-    import unicodedata
-    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode()
-    value = re.sub(r"[^\w\s-]", "", value).strip().lower()
-    return re.sub(r"[-\s]+", "-", value)
+md_slug = cs.toc_slug        # heading anchor as Python-Markdown makes it
 
 
 def inline_json(obj) -> str:
@@ -288,9 +283,10 @@ def inline_json(obj) -> str:
 # Sections
 # --------------------------------------------------------------------------- #
 class Section:
-    def __init__(self, key, title, label, nav_label, filename, blocks):
+    def __init__(self, key, title, label, nav_label, filename, blocks, pages=()):
         self.key, self.title, self.label = key, title, label
         self.nav_label, self.filename, self.blocks = nav_label, filename, blocks
+        self.pages = list(pages)      # cs.plan_pages() entries: subsection pages
 
     @property
     def path(self):
@@ -301,10 +297,20 @@ class Section:
         return re.sub(r"^(annex|appendix)\s+\S+?[:.–—-]\s*", "", self.title, flags=re.I)
 
     def link(self, page, anchor=""):
-        if anchor and not any(md_slug(t) == anchor for _l, t, _i in headers(self.blocks)):
-            anchor = ""                       # heading renamed or gone: link the page
-        frag = f"#{anchor}" if anchor else ""
-        return f"[{self.label} · {self.short_title}]({page_rel(page, self.path)}{frag})"
+        return f"[{self.label} · {self.short_title}]({self.url(page, anchor)})"
+
+    def url(self, page, anchor=""):
+        """Relative URL from docs/<page> to the section, or to the page that
+        holds the heading `anchor` (a subsection has its own page)."""
+        target, frag = self.path, ""
+        for pg in self.pages if anchor else []:
+            slugs = [md_slug(t) for t in pg["headings"]]
+            if anchor in slugs:              # subsection page, or a heading on one
+                target = f"guideline/{pg['file']}"
+                frag = f"#{anchor}" if slugs.index(anchor) > 0 else ""
+                break
+        # (heading renamed or gone: link the section)
+        return page_rel(page, target) + frag
 
 
 class Missing(Section):
@@ -313,7 +319,10 @@ class Missing(Section):
         super().__init__(key, "the guideline", "Guideline", "Guideline", "index.md", [])
 
     def link(self, page, anchor=""):
-        return f"[the full guideline]({page_rel(page, 'guideline/index.md')})"
+        return f"[the full guideline]({self.url(page)})"
+
+    def url(self, page, anchor=""):
+        return page_rel(page, "guideline/index.md")
 
 
 def locate_sections(doc):
@@ -321,7 +330,8 @@ def locate_sections(doc):
     repo-relative image paths and guideline-relative links)."""
     found = {}
     for key, (is_annex, words) in SECTIONS.items():
-        for (title, bl), fname, nav in zip(doc.sections, doc.filenames, doc.labels):
+        for (title, bl), fname, nav, pages in zip(doc.sections, doc.filenames, doc.labels,
+                                                  doc.pages):
             annex = bool(cs.ANNEX_RE.match(title))
             if annex != is_annex or not any(w in title.lower() for w in words):
                 continue
@@ -331,7 +341,7 @@ def locate_sections(doc):
             else:
                 num = nav.split(".", 1)[0]
                 label = f"Section {num}" if num.isdigit() else title
-            found[key] = Section(key, title, label, nav, fname, copy.deepcopy(bl))
+            found[key] = Section(key, title, label, nav, fname, copy.deepcopy(bl), pages)
             break
         else:
             found[key] = Missing(key)
@@ -346,7 +356,7 @@ def render_blocks(blocks, doc, page, sec, ids=None, top=None):
     if top:
         shift_headers(bl, top)
     guide_prefix = page_rel(page, "guideline") + "/"
-    rebase_links(bl, guide_prefix, sec.filename)
+    rebase_links(bl, guide_prefix, sec.filename, doc.anchors)
     cs.fix_images(bl, (DOCS / page).parent)
     if ids:
         linkify_ids(bl, ids, lambda i: page_rel(page, "tools/checklist.md") + f"#{i}")

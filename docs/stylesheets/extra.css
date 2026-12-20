@@ -332,3 +332,78 @@
   .md-main__inner:has(.px-home) { max-width: 61rem; }
   .md-content__inner:has(.px-home) { max-width: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Guideline tab: one "Table of contents" on the left (no right-hand panel;
+   the pages hide it in their front matter). Each section sits in its own box;
+   the open section is marked and lists its subsection pages; the annexes
+   share one box that opens on click. Desktop only: on small screens Material's
+   drawer menu is used as is.
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .px-toc > .md-nav__link {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--px-heading);
+    margin-bottom: 0.3rem;
+  }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item {
+    border: 1px solid var(--px-card-border);
+    border-radius: var(--px-radius);
+    background: var(--px-card-bg);
+    margin: 0 0 0.35rem;
+    padding: 0.1rem 0.5rem;
+    transition: border-color 125ms, box-shadow 125ms;
+  }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item:hover {
+    border-color: var(--px-purple);
+  }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item--active {
+    border-color: var(--px-purple);
+    box-shadow: inset 3px 0 0 var(--px-orange);
+  }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link,
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__container {
+    font-weight: 600;
+    margin: 0.35em 0;
+  }
+  .md-nav--primary .px-toc > .md-nav > .md-nav__list > .md-nav__item > .md-nav__container > .md-nav__link {
+    margin: 0;
+  }
+  /* Subsections inside the open box: a quiet indented list. */
+  .md-nav--primary .px-toc .md-nav[data-md-level="3"] > .md-nav__list {
+    border-left: 2px solid var(--px-card-border);
+    margin: 0.1rem 0 0.3rem 0.2rem;
+  }
+  .md-nav--primary .px-toc .md-nav[data-md-level="3"] .md-nav__link { font-weight: 400; }
+  /* Annexes inside their box: plain rows. */
+  .md-nav--primary .px-toc .md-nav[data-md-level="3"] .md-nav__item--nested > .md-nav__container,
+  .md-nav--primary .px-toc .md-nav[data-md-level="3"] .md-nav__item--nested > .md-nav__link { font-weight: 400; }
+}
+
+/* Links from a section page to its subsection pages ------------------------ */
+.md-typeset .px-subpages {
+  margin: 1.5rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--px-card-border);
+}
+.md-typeset .px-subpages__title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--px-heading); margin: 0 0 0.6rem;
+}
+.md-typeset .px-subpages ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+.md-typeset .px-subpages ul li { margin: 0; }
+.md-typeset .px-subpages a {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem; height: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--px-card-border); border-radius: var(--px-radius);
+  background: var(--px-card-bg);
+  font-weight: 600;
+}
+.md-typeset .px-subpages a::after { content: "→"; color: var(--px-orange); }
+.md-typeset .px-subpages a:hover,
+.md-typeset .px-subpages a:focus-visible { border-color: var(--px-purple); }
