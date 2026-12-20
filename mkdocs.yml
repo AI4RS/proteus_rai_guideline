@@ -153,18 +153,18 @@ nav:
   - Guideline:
       - guideline/index.md
       # BEGIN guideline-nav (managed by scripts/build_from_docx.py)
-      - "1. Executive Summary": guideline/01-executive-summary.md
-      - "2. Introduction": guideline/02-introduction.md
-      - "3. Responsible AI Principles": guideline/03-responsible-ai-principles.md
-      - "4. Foundation Model Risks": guideline/04-foundation-model-risks.md
-      - "5. Regulatory Landscape": guideline/05-regulatory-landscape.md
-      - "6. Data and Intellectual Property": guideline/06-data-and-intellectual-property.md
-      - "7. Requirements by Lifecycle Stage": guideline/07-requirements-by-lifecycle-stage.md
-      - "8. Responsible AI Strategies": guideline/08-responsible-ai-strategies.md
-      - "9. Responsible AI Metadata Schema": guideline/09-responsible-ai-metadata-schema.md
-      - "10. Compliance Assessment Process": guideline/10-compliance-assessment-process.md
-      - "11. Automated Validation": guideline/11-automated-validation.md
-      - "12. Governance and Monitoring": guideline/12-governance-and-monitoring.md
+      - "Executive Summary": guideline/01-executive-summary.md
+      - "1. Introduction": guideline/02-introduction.md
+      - "2. Regulatory Landscape": guideline/03-regulatory-landscape.md
+      - "3. Responsible AI Principles": guideline/04-responsible-ai-principles.md
+      - "4. Foundation Model Risks": guideline/05-foundation-model-risks.md
+      - "5. Responsible AI Strategies": guideline/06-responsible-ai-strategies.md
+      - "6. Data and Intellectual Property": guideline/07-data-and-intellectual-property.md
+      - "7. Requirements by Lifecycle Stage": guideline/08-requirements-by-lifecycle-stage.md
+      - "8. Responsible AI Metadata Schema": guideline/09-responsible-ai-metadata-schema.md
+      - "9. Compliance Assessment Process": guideline/10-compliance-assessment-process.md
+      - "10. Automated Validation": guideline/11-automated-validation.md
+      - "11. Governance and Monitoring": guideline/12-governance-and-monitoring.md
       - "Annex A: Requirements Checklist": guideline/13-annex-a-requirements-checklist.md
       - "Annex B: Compliance Card and JSON Schema": guideline/14-annex-b-compliance-card-and-json-schema.md
       - "Annex C: Standards Crosswalk": guideline/15-annex-c-standards-crosswalk.md
@@ -177,6 +177,7 @@ nav:
       - "Annex J: Automated Validation in PROTEUS": guideline/22-annex-j-automated-validation-in-proteus.md
       - "Annex K: Relationship to the PROTEUS Data Management Plan": guideline/23-annex-k-relationship-to-the-proteus-data.md
       - "Annex L: PROTEUS Roadmap to D2.2": guideline/24-annex-l-proteus-roadmap-to-d2-2.md
+      - "Annex M: PROTEUS Responsible AI Pre-Survey Results": guideline/25-annex-m-proteus-responsible-ai-pre-survey-results.md
       # END guideline-nav
   - Quick tools:
       - tools/index.md

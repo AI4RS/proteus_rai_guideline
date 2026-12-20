@@ -16,6 +16,8 @@ Teams that develop or use foundation models or agents for Earth observation (EO)
 
 - Attach the machine-readable responsible AI metadata to every dataset and model you deliver.
 
-- Report calibrated uncertainty, spatially blocked validation results and per-region performance with every model.
+- Report calibrated uncertainty, robustness test results, spatially blocked validation results and per-region performance with every model.
+
+- Pass provenance, quality flags and uncertainty on with every output you hand to another component, and check them on every input you receive.
 
 - Raise open issues with the responsible AI reviewer, through the escalation path, before release.

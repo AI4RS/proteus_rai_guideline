@@ -347,14 +347,19 @@ def replace_between(text: str, begin: str, end: str, new_body: str) -> str:
 
 ANNEX_RE = re.compile(r"^(annex|appendix)\b", re.I)
 NUMBERED_RE = re.compile(r"^\d+(\.\d+)*\.?\s")
+# Front matter the Doc leaves unnumbered, so that "Section 3" and "(3.3)" in
+# its text mean the same section on the site.
+UNNUMBERED_RE = re.compile(r"^(executive summary|summary|abstract|foreword|preface)$", re.I)
 
 
 def nav_labels(titles):
     """Menu labels: main sections get "1. ", "2. ", … (unless the Doc already
-    numbers them); annexes keep their own letters ("Annex A: …")."""
+    numbers them), counting as the Doc does, so front matter such as the
+    Executive Summary stays unnumbered; annexes keep their own letters
+    ("Annex A: …")."""
     labels, n = [], 0
     for t in titles:
-        if ANNEX_RE.match(t) or NUMBERED_RE.match(t):
+        if ANNEX_RE.match(t) or NUMBERED_RE.match(t) or UNNUMBERED_RE.match(t.strip()):
             labels.append(t)
         else:
             n += 1

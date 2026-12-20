@@ -329,7 +329,8 @@ def locate_sections(doc):
                 m = re.match(r"^(annex|appendix)\s+([A-Z0-9]+)", title, re.I)
                 label = f"{m.group(1).title()} {m.group(2)}" if m else title
             else:
-                label = "Section " + nav.split(".", 1)[0]
+                num = nav.split(".", 1)[0]
+                label = f"Section {num}" if num.isdigit() else title
             found[key] = Section(key, title, label, nav, fname, copy.deepcopy(bl))
             break
         else:
@@ -398,16 +399,21 @@ def extract_requirements(S, src_name):
 
 
 def extract_tier_table(S):
-    """The tier table in the risk section (columns: Risk tier, Description, …)."""
+    """The tier table in the risk section (columns: Risk tier, then Description
+    and/or Example, matched by header so either one can be dropped)."""
     for tbl in tables(S["risks"].blocks):
         rows = table_rows(tbl)
         if rows and "tier" in norm(rows[0][0]):
+            heads = [norm(h) for h in rows[0]]
+            ex_col = next((i for i, h in enumerate(heads) if i and "example" in h), None)
+            de_col = next((i for i, h in enumerate(heads) if i and i != ex_col), None)
+            cell = lambda r, i: r[i] if i is not None and i < len(r) else ""
             tiers = {}
             for r in rows[1:]:
                 t = r[0].strip().lower()
                 if t in TIERS:
-                    tiers[t] = {"description": r[1] if len(r) > 1 else "",
-                                "example": r[2] if len(r) > 2 else ""}
+                    tiers[t] = {"description": cell(r, de_col),
+                                "example": cell(r, ex_col)}
             return {"header": rows[0], "rows": rows[1:], "tiers": tiers, "table": tbl}
     return None
 

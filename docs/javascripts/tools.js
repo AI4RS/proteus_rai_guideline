@@ -158,6 +158,7 @@
       var html = '<p class="px-result__tier">Suggested tier: <strong>' + tier.toUpperCase() +
                  "</strong></p>";
       if (t.description) html += "<p>" + esc(t.description) + "</p>";
+      else if (t.example) html += "<p>Example: " + esc(t.example) + "</p>";
       if (reasons.length) {
         html += "<p>Because you answered yes to:</p><ul>" +
                 reasons.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";

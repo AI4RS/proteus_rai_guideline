@@ -19,7 +19,7 @@ Developer, data or platform provider, use case lead or deployer, reviewer: the r
 
 [:octicons-arrow-right-24: Roles at a glance](../at-a-glance.md#who-does-what)
 
-Source: [Section 2 · Introduction](../guideline/02-introduction.md#roles-and-responsibilities) · [Annex F · PROTEUS Roles and Partner Mapping](../guideline/18-annex-f-proteus-roles-and-partner-mapping.md)
+Source: [Section 1 · Introduction](../guideline/02-introduction.md#roles-and-responsibilities) · [Annex F · PROTEUS Roles and Partner Mapping](../guideline/18-annex-f-proteus-roles-and-partner-mapping.md)
 {: .px-source }
 </div>
 
@@ -32,7 +32,7 @@ Answer a few yes/no questions to get an indicative tier: low, medium or high.
 
 [:octicons-arrow-right-24: Risk-tier self-check](risk-check.md)
 
-Source: [Section 4 · Foundation Model Risks](../guideline/04-foundation-model-risks.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)
+Source: [Section 4 · Foundation Model Risks](../guideline/05-foundation-model-risks.md) · [Annex H · PROTEUS Risk-Tier Examples](../guideline/20-annex-h-proteus-risk-tier-examples.md)
 {: .px-source }
 </div>
 
@@ -45,7 +45,7 @@ Filter the requirements by your role and current lifecycle stage and tick them o
 
 [:octicons-arrow-right-24: Requirements checklist](checklist.md)
 
-Source: [Section 7 · Requirements by Lifecycle Stage](../guideline/07-requirements-by-lifecycle-stage.md) · [Annex A · Requirements Checklist](../guideline/13-annex-a-requirements-checklist.md)
+Source: [Section 7 · Requirements by Lifecycle Stage](../guideline/08-requirements-by-lifecycle-stage.md) · [Annex A · Requirements Checklist](../guideline/13-annex-a-requirements-checklist.md)
 {: .px-source }
 </div>
 
@@ -58,7 +58,7 @@ At data collection, model training and release, record the status, justification
 
 [:octicons-arrow-right-24: Compliance card](compliance-card.md)
 
-Source: [Annex B · Compliance Card and JSON Schema](../guideline/14-annex-b-compliance-card-and-json-schema.md) · [Section 10 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md)
+Source: [Annex B · Compliance Card and JSON Schema](../guideline/14-annex-b-compliance-card-and-json-schema.md) · [Section 9 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md)
 {: .px-source }
 </div>
 
@@ -71,7 +71,7 @@ Email the card or attach it to a GitHub issue, and raise open issues through the
 
 [:octicons-arrow-right-24: How to submit](compliance-card.md#how-to-submit)
 
-Source: [Section 10 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md) · [Section 12 · Governance and Monitoring](../guideline/12-governance-and-monitoring.md) · [Annex F · PROTEUS Roles and Partner Mapping](../guideline/18-annex-f-proteus-roles-and-partner-mapping.md)
+Source: [Section 9 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md) · [Section 11 · Governance and Monitoring](../guideline/12-governance-and-monitoring.md) · [Annex F · PROTEUS Roles and Partner Mapping](../guideline/18-annex-f-proteus-roles-and-partner-mapping.md)
 {: .px-source }
 </div>
 

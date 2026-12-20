@@ -6,4 +6,4 @@ generated: true
 
 # Annex D: Glossary
 
-Definitions of the terms used in the guideline, including the uncertainty types, calibration, out-of-distribution, geoprivacy, background IP and the binding levels must, should and may.
+Definitions of the terms used in the guideline, including the uncertainty types, calibration, out-of-distribution, geoprivacy, background IP and the requirement levels used in Section 7. Where a term is defined in the core text, such as geoprivacy, the glossary uses the same wording.

@@ -25,6 +25,17 @@ additions and editorial fixes.
 - Core guideline made generic for AI in Earth observation; PROTEUS-specific
   content moved to new Annexes I–L (project context, automated validation,
   Data Management Plan, roadmap to D2.2).
+- Synced with the Google Doc (2026-12-20): sections reordered (Regulatory
+  Landscape now comes before the principles, and Strategies before Data and
+  Requirements); the principle pages and the lifecycle requirements are
+  expanded with examples, evidence and self-assessment questions; the
+  standards crosswalk now has a table mapping each principle to the EU AI Act,
+  the GDPR and the standards; new Annex M with the pre-survey results.
+- Section numbers follow the Doc: the Executive Summary is unnumbered and the
+  Introduction is Section 1, so cross-references such as "(3.3)" and
+  "Section 7" in the text point to the right section. Page URLs are unchanged.
+- The risk self-check shows the tier example when the guideline gives no tier
+  description.
 
 ## [0.1] – 2026-11-02
 

@@ -17,12 +17,12 @@ body:
         # BEGIN sections (managed by scripts/build_from_docx.py)
         - "Executive Summary"
         - "Introduction"
+        - "Regulatory Landscape"
         - "Responsible AI Principles"
         - "Foundation Model Risks"
-        - "Regulatory Landscape"
+        - "Responsible AI Strategies"
         - "Data and Intellectual Property"
         - "Requirements by Lifecycle Stage"
-        - "Responsible AI Strategies"
         - "Responsible AI Metadata Schema"
         - "Compliance Assessment Process"
         - "Automated Validation"
@@ -39,6 +39,7 @@ body:
         - "Annex J: Automated Validation in PROTEUS"
         - "Annex K: Relationship to the PROTEUS Data Management Plan"
         - "Annex L: PROTEUS Roadmap to D2.2"
+        - "Annex M: PROTEUS Responsible AI Pre-Survey Results"
         - "Other / whole guideline"
         # END sections
     validations:

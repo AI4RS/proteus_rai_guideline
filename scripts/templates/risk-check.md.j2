@@ -31,7 +31,7 @@ Answer the questions below for the model, dataset, agent or output you are worki
 | Tier | Description (from the guideline) | What it triggers (draft) |
 |------|----------------------------------|--------------------------|
 {% for name, t in rc.tiers.items() -%}
-| **{{ name | capitalize }}** | {{ (t.description or "–") | replace("|", "\\|") }} | {{ (t.triggers | join("; ") or "–") | replace("|", "\\|") }} |
+| **{{ name | capitalize }}** | {{ (t.description or ("Example: " ~ t.example if t.example else "–")) | replace("|", "\\|") }} | {{ (t.triggers | join("; ") or "–") | replace("|", "\\|") }} |
 {% endfor %}
 
 {{ source([rc.tier_source, rc.examples_source]) }}
