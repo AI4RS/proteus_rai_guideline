@@ -11,8 +11,8 @@ abstract: >-
 version: "0.1"
 date-released: "2026-11-02"
 doi: "10.5281/zenodo.XXXXXXX"
-url: "https://aldinorizaldy.github.io/proteus_rai_guideline/"
-repository-code: "https://github.com/aldinorizaldy/proteus_rai_guideline"
+url: "https://ai4rs.github.io/proteus_rai_guideline/"
+repository-code: "https://github.com/AI4RS/proteus_rai_guideline"
 license: CC-BY-4.0
 authors:
   - family-names: "Lastname1"

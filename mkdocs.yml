@@ -6,8 +6,8 @@ site_description: >-
   Responsible AI guideline of the Horizon Europe project PROTEUS – The Copernicus
   Agent for Next-Generation Environmental Intelligence (GA No. 101296397).
 site_author: Helmholtz-Zentrum Dresden-Rossendorf (HZDR)
-site_url: https://aldinorizaldy.github.io/proteus_rai_guideline/
-repo_url: https://github.com/aldinorizaldy/proteus_rai_guideline
+site_url: https://ai4rs.github.io/proteus_rai_guideline/
+repo_url: https://github.com/AI4RS/proteus_rai_guideline
 repo_name: proteus_rai_guideline
 edit_uri: edit/main/docs/
 copyright: >-
@@ -70,7 +70,7 @@ extra:
   generator: false
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/aldinorizaldy/proteus_rai_guideline
+      link: https://github.com/AI4RS/proteus_rai_guideline
       name: Source on GitHub
     - icon: material/web
       link: https://www.proteus-project.eu

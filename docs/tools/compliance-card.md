@@ -25,7 +25,7 @@ Once it is in the guideline, this page becomes a form with the status, justifica
 Send the downloaded card to the responsible AI reviewer before release, in either of two ways:
 
 - **By email** to rai-reviewer@example.org (placeholder), with the JSON file attached.
-- **On GitHub**: open a [Compliance card submission](https://github.com/aldinorizaldy/proteus_rai_guideline/issues/new?template=compliance-card.yml) issue and attach the JSON file. Issues are public: do not attach personal or confidential data.
+- **On GitHub**: open a [Compliance card submission](https://github.com/AI4RS/proteus_rai_guideline/issues/new?template=compliance-card.yml) issue and attach the JSON file. Issues are public: do not attach personal or confidential data.
 
 Source: [Section 9 · Compliance Assessment Process](../guideline/10-compliance-assessment-process.md) · [Section 11 · Governance and Monitoring](../guideline/12-governance-and-monitoring.md)
 {: .px-source }

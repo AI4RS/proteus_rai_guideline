@@ -1,6 +1,6 @@
 # PROTEUS Responsible AI Guideline
 
-[![Deploy](https://github.com/aldinorizaldy/proteus_rai_guideline/actions/workflows/deploy.yml/badge.svg)](https://github.com/aldinorizaldy/proteus_rai_guideline/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/AI4RS/proteus_rai_guideline/actions/workflows/deploy.yml/badge.svg)](https://github.com/AI4RS/proteus_rai_guideline/actions/workflows/deploy.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-6F309E.svg)](LICENSE)
 
@@ -12,17 +12,17 @@ Helmholtz-Zentrum Dresden-Rossendorf (HZDR), the consortium's RAI lead.
 This repository publishes the guideline as a website with a downloadable PDF,
 and archives every release on Zenodo with a citable DOI.
 
-**Live site:** <https://aldinorizaldy.github.io/proteus_rai_guideline/>
-**PDF:** <https://aldinorizaldy.github.io/proteus_rai_guideline/pdf/proteus-rai-guideline.pdf>
+**Live site:** <https://ai4rs.github.io/proteus_rai_guideline/>
+**PDF:** <https://ai4rs.github.io/proteus_rai_guideline/pdf/proteus-rai-guideline.pdf>
 
 > **Moving the repository** (e.g. to an organisation account): GitHub redirects
 > the old URLs, but the site URL changes. Update the owner and repository name
 > everywhere, then push:
 >
 > ```bash
-> grep -rl "aldinorizaldy/proteus_rai_guideline\|aldinorizaldy.github.io" --exclude-dir=site --exclude-dir=.git . \
->   | xargs sed -i '' -e 's#aldinorizaldy/proteus_rai_guideline#<owner>/<repo>#g' \
->                     -e 's#aldinorizaldy.github.io/proteus_rai_guideline#<owner>.github.io/<repo>#g'
+> grep -rl "AI4RS/proteus_rai_guideline\|ai4rs.github.io" --exclude-dir=site --exclude-dir=.git . \
+>   | xargs sed -i '' -e 's#AI4RS/proteus_rai_guideline#<owner>/<repo>#g' \
+>                     -e 's#ai4rs.github.io/proteus_rai_guideline#<owner>.github.io/<repo>#g'
 > ```
 >
 > Also fill in the real authors in `CITATION.cff`, `.zenodo.json` and `docs/cite.md`.
